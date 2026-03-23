@@ -1,1 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
+// Variables
+$primary: #0d6efd;
+$dark: #212529;
+$light-bg: #f5f6fa;
+
+body {
+  background-color: $light-bg;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+// Navbar active link
+.navbar .nav-link.active {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+// Cards
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+
+// Table headers
+.table thead th {
+  background-color: #343a40;
+  color: white;
+  font-weight: 500;
+}
+
+// Buttons
+.btn {
+  border-radius: 8px;
+}
+
+// Badge tipos bicicleta
+.badge-montana  { background-color: #198754 !important; }
+.badge-ruta     { background-color: #0d6efd !important; }
+.badge-urbana   { background-color: #fd7e14 !important; }
+.badge-electrica{ background-color: #6f42c1 !important; }
+
+// Spinner center
+.spinner-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+}

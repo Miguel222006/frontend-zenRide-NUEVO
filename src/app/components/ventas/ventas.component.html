@@ -1,0 +1,102 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-cart me-2"></i>Ventas</h2>
+    <button class="btn btn-success" (click)="mostrarFormulario = !mostrarFormulario">
+      <i class="bi bi-plus-lg me-1"></i>Nueva Venta
+    </button>
+  </div>
+
+  <div *ngIf="mensaje" class="alert alert-success">{{ mensaje }}</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <!-- Formulario nueva venta -->
+  <div *ngIf="mostrarFormulario" class="card p-4 mb-4">
+    <h5 class="fw-bold mb-3"><i class="bi bi-receipt me-2"></i>Registrar Venta</h5>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Cliente</label>
+      <select [(ngModel)]="clienteId" class="form-select">
+        <option [ngValue]="null">-- Selecciona un cliente --</option>
+        <option *ngFor="let c of clientes" [value]="c.id">
+          {{ c.nombre }} — {{ c.documento }}
+        </option>
+      </select>
+    </div>
+
+    <label class="form-label fw-semibold">Bicicletas</label>
+    <div *ngFor="let d of detalles; let i = index" class="row g-2 mb-2 align-items-center">
+      <div class="col-md-6">
+        <select [(ngModel)]="d.bicicletaId" class="form-select">
+          <option [ngValue]="null">-- Selecciona bicicleta --</option>
+          <option *ngFor="let b of bicicletas" [value]="b.id">
+            {{ b.marca }} {{ b.modelo }} ({{ b.codigo }}) — Stock: {{ b.stockActual }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <input [(ngModel)]="d.cantidad" type="number" min="1" class="form-control" placeholder="Cant."/>
+      </div>
+      <div class="col-md-2 text-muted small">
+        {{ getPrecio(d.bicicletaId) * d.cantidad | currency:'COP':'symbol':'1.0-0' }}
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-sm btn-outline-danger"
+          (click)="quitarDetalle(i)"
+          [disabled]="detalles.length === 1">
+          <i class="bi bi-trash"></i>
+        </button>
+      </div>
+    </div>
+
+    <button class="btn btn-outline-secondary btn-sm mb-3" (click)="agregarDetalle()">
+      <i class="bi bi-plus me-1"></i>Agregar bicicleta
+    </button>
+
+    <div class="alert alert-light border fw-bold fs-5 text-end">
+      Total estimado: {{ totalEstimado() | currency:'COP':'symbol':'1.0-0' }}
+    </div>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-primary" (click)="realizarVenta()">
+        <i class="bi bi-check-circle me-1"></i>Confirmar Venta
+      </button>
+      <button class="btn btn-secondary" (click)="mostrarFormulario = false">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Historial -->
+  <div class="card">
+    <div class="card-body p-0">
+      <div *ngIf="cargando" class="spinner-center">
+        <div class="spinner-border text-primary"></div>
+      </div>
+      <table *ngIf="!cargando" class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Ítems</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let v of ventas">
+            <td><code>#{{ v.id }}</code></td>
+            <td>{{ v.cliente?.nombre }}</td>
+            <td>{{ v.fechaVenta | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <span *ngFor="let d of v.detalles" class="badge bg-secondary me-1">
+                {{ d.bicicleta?.marca }} {{ d.bicicleta?.modelo }} x{{ d.cantidad }}
+              </span>
+            </td>
+            <td><strong>{{ v.totalVenta | currency:'COP':'symbol':'1.0-0' }}</strong></td>
+          </tr>
+          <tr *ngIf="ventas.length === 0">
+            <td colspan="5" class="text-center text-muted py-4">No hay ventas registradas</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

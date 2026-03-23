@@ -1,0 +1,87 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-people me-2"></i>Clientes</h2>
+    <button class="btn btn-success" (click)="mostrarFormulario = !mostrarFormulario">
+      <i class="bi bi-person-plus me-1"></i>Nuevo Cliente
+    </button>
+  </div>
+
+  <div *ngIf="mensaje" class="alert alert-success">{{ mensaje }}</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <!-- Buscador -->
+  <div class="card p-3 mb-4">
+    <div class="d-flex gap-2">
+      <input [(ngModel)]="busquedaDoc" class="form-control"
+        placeholder="Buscar por número de documento..."
+        (keyup.enter)="buscar()"/>
+      <button class="btn btn-primary" (click)="buscar()">
+        <i class="bi bi-search me-1"></i>Buscar
+      </button>
+      <button class="btn btn-outline-secondary" (click)="limpiarBusqueda()">
+        Limpiar
+      </button>
+    </div>
+    <div *ngIf="clienteBuscado" class="mt-3 alert alert-info mb-0">
+      <i class="bi bi-person-check me-2"></i>
+      <strong>{{ clienteBuscado.nombre }}</strong>
+      — Doc: {{ clienteBuscado.documento }}
+      — Tel: {{ clienteBuscado.telefono || 'N/A' }}
+    </div>
+  </div>
+
+  <!-- Formulario nuevo cliente -->
+  <div *ngIf="mostrarFormulario" class="card p-4 mb-4">
+    <h5 class="fw-bold mb-3">Nuevo Cliente</h5>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Documento</label>
+        <input [(ngModel)]="nuevo.documento" class="form-control" placeholder="123456789"/>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Nombre completo</label>
+        <input [(ngModel)]="nuevo.nombre" class="form-control" placeholder="Juan Pérez"/>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Teléfono</label>
+        <input [(ngModel)]="nuevo.telefono" class="form-control" placeholder="3001234567"/>
+      </div>
+    </div>
+    <div class="mt-3 d-flex gap-2">
+      <button class="btn btn-primary" (click)="registrar()">
+        <i class="bi bi-floppy me-1"></i>Registrar
+      </button>
+      <button class="btn btn-secondary" (click)="mostrarFormulario = false">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card">
+    <div class="card-body p-0">
+      <div *ngIf="cargando" class="spinner-center">
+        <div class="spinner-border text-primary"></div>
+      </div>
+      <table *ngIf="!cargando" class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Documento</th>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of clientes; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td><code>{{ c.documento }}</code></td>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.telefono || '—' }}</td>
+          </tr>
+          <tr *ngIf="clientes.length === 0">
+            <td colspan="4" class="text-center text-muted py-4">No hay clientes registrados</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

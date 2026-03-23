@@ -1,0 +1,74 @@
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-box-seam me-2"></i>Inventario</h2>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <!-- Filtro -->
+  <div class="card p-3 mb-4">
+    <div class="d-flex gap-2 align-items-center">
+      <select [(ngModel)]="filtroId" class="form-select" style="max-width: 350px">
+        <option [ngValue]="null">-- Todas las bicicletas --</option>
+        <option *ngFor="let b of bicicletas" [value]="b.id">
+          {{ b.marca }} {{ b.modelo }} ({{ b.codigo }})
+        </option>
+      </select>
+      <button class="btn btn-primary" (click)="filtrar()">
+        <i class="bi bi-funnel me-1"></i>Filtrar
+      </button>
+      <button class="btn btn-outline-secondary" (click)="limpiarFiltro()">
+        Limpiar
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card">
+    <div class="card-body p-0">
+      <div *ngIf="cargando" class="spinner-center">
+        <div class="spinner-border text-primary"></div>
+      </div>
+      <table *ngIf="!cargando" class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Bicicleta</th>
+            <th>Tipo Movimiento</th>
+            <th>Cantidad</th>
+            <th>Responsable</th>
+            <th>Fecha</th>
+            <th>Descripción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of movimientos">
+            <td>{{ m.id }}</td>
+            <td>
+              <code>{{ m.bicicleta?.codigo }}</code>
+              {{ m.bicicleta?.marca }} {{ m.bicicleta?.modelo }}
+            </td>
+            <td>
+              <span class="badge"
+                [class.bg-success]="m.tipoMovimiento === 'ENTRADA'"
+                [class.bg-danger]="m.tipoMovimiento === 'SALIDA'">
+                <i class="bi me-1"
+                  [class.bi-arrow-down-circle]="m.tipoMovimiento === 'ENTRADA'"
+                  [class.bi-arrow-up-circle]="m.tipoMovimiento === 'SALIDA'">
+                </i>
+                {{ m.tipoMovimiento }}
+              </span>
+            </td>
+            <td>{{ m.cantidad }}</td>
+            <td>{{ m.responsableOperacion }}</td>
+            <td>{{ m.fechaMovimiento | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ m.descripcion || '—' }}</td>
+          </tr>
+          <tr *ngIf="movimientos.length === 0">
+            <td colspan="7" class="text-center text-muted py-4">No hay movimientos registrados</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
